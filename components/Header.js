@@ -18,6 +18,17 @@ function CTA({ onClick, className = "" }) {
   );
 }
 
+// Soft overshoot-free ease used for the calendar flip
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+// Each row "unfolds" after the panel, one after another, like calendar pages.
+// On close everything folds back together with no delay so it feels snappy.
+const page = (open, i) => ({
+  transformOrigin: "top center",
+  transitionTimingFunction: EASE,
+  transitionDelay: open ? `${180 + i * 60}ms` : "0ms",
+});
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -56,25 +67,33 @@ export default function Header() {
             <a href={`mailto:${biz.email}`} aria-label={`Email ${biz.email}`} className="hidden h-11 w-11 place-items-center rounded-full transition hover:bg-mist hover:text-gold sm:grid"><Mail size={20} /></a>
             <CTA className="ml-2 hidden md:inline-flex" />
             <button className="grid h-12 w-12 place-items-center rounded-full bg-navy text-white xl:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-              {open ? <X size={20} /> : <Menu size={20} />}
+              <span className={`grid place-items-center transition-transform duration-500 motion-reduce:transition-none ${open ? "rotate-180" : "rotate-0"}`} style={{ transitionTimingFunction: EASE }}>
+                {open ? <X size={20} /> : <Menu size={20} />}
+              </span>
             </button>
           </div>
 
-          {/* Mobile / tablet menu */}
-          {open && (
-            <nav className="absolute inset-x-0 top-full mt-3 flex flex-col gap-1 rounded-3xl bg-white p-4 shadow-xl xl:hidden" aria-label="Mobile">
-              {nav.map(([l, h]) => (
+          {/* Mobile / tablet menu — flips down from the top edge like a wall calendar page */}
+          <div className={`absolute inset-x-0 top-full mt-3 [perspective:1400px] xl:hidden ${open ? "" : "pointer-events-none"}`}>
+            <nav aria-label="Mobile" aria-hidden={!open}
+              style={{ transformOrigin: "top center", transitionTimingFunction: EASE }}
+              className={`flex flex-col gap-1 rounded-3xl bg-white p-4 shadow-xl [backface-visibility:hidden] transition-[transform,opacity,visibility] duration-700 motion-reduce:transition-none ${open ? "visible opacity-100 [transform:rotateX(0deg)]" : "invisible opacity-0 [transform:rotateX(-92deg)]"}`}>
+              {nav.map(([l, h], i) => (
                 <Link key={l} href={h} onClick={close} aria-current={isCurrentPage(h) ? "page" : undefined}
-                  className={`rounded-2xl px-4 py-3 font-serif text-lg hover:bg-mist ${isCurrentPage(h) ? "text-gold" : ""}`}>
+                  style={page(open, i)}
+                  className={`rounded-2xl px-4 py-3 font-serif text-lg transition-[transform,opacity,background-color,color] duration-500 hover:bg-mist motion-reduce:transition-none ${open ? "opacity-100 [transform:rotateX(0deg)]" : "opacity-0 [transform:rotateX(-80deg)]"} ${isCurrentPage(h) ? "text-gold" : ""}`}>
                   {l}
                 </Link>
               ))}
-              <div className="mt-2 flex flex-wrap gap-2 border-t border-slate-200 px-4 pt-4 text-sm">
-                <a href={`tel:${biz.tel}`} className="flex items-center gap-2 hover:text-gold"><Phone size={16} />{biz.phone}</a>
+              <div style={page(open, nav.length)}
+                className={`mt-2 transition-[transform,opacity] duration-500 motion-reduce:transition-none ${open ? "opacity-100 [transform:rotateX(0deg)]" : "opacity-0 [transform:rotateX(-80deg)]"}`}>
+                <div className="flex flex-wrap gap-2 border-t border-slate-200 px-4 pt-4 text-sm">
+                  <a href={`tel:${biz.tel}`} className="flex items-center gap-2 hover:text-gold"><Phone size={16} />{biz.phone}</a>
+                </div>
+                <CTA onClick={close} className="mt-3 w-full justify-between md:hidden" />
               </div>
-              <CTA onClick={close} className="mt-3 justify-between md:hidden" />
             </nav>
-          )}
+          </div>
         </div>
       </div>
     </header>
