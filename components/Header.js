@@ -22,6 +22,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
+  const isCurrentPage = (href) => path === href.split("#")[0];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -43,8 +44,8 @@ export default function Header() {
 
           <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
             {nav.map(([l, h]) => (
-              <Link key={l} href={h} aria-current={path === h ? "page" : undefined}
-                className={`font-serif text-[17px] transition hover:text-gold ${path === h ? "text-gold" : ""}`}>
+              <Link key={l} href={h} aria-current={isCurrentPage(h) ? "page" : undefined}
+                className={`font-serif text-[15px] font-semibold transition hover:text-gold ${isCurrentPage(h) ? "text-gold" : ""}`}>
                 {l}
               </Link>
             ))}
@@ -63,8 +64,8 @@ export default function Header() {
           {open && (
             <nav className="absolute inset-x-0 top-full mt-3 flex flex-col gap-1 rounded-3xl bg-white p-4 shadow-xl xl:hidden" aria-label="Mobile">
               {nav.map(([l, h]) => (
-                <Link key={l} href={h} onClick={close} aria-current={path === h ? "page" : undefined}
-                  className={`rounded-2xl px-4 py-3 font-serif text-lg hover:bg-mist ${path === h ? "text-gold" : ""}`}>
+                <Link key={l} href={h} onClick={close} aria-current={isCurrentPage(h) ? "page" : undefined}
+                  className={`rounded-2xl px-4 py-3 font-serif text-lg hover:bg-mist ${isCurrentPage(h) ? "text-gold" : ""}`}>
                   {l}
                 </Link>
               ))}

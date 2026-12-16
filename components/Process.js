@@ -14,8 +14,8 @@ export default function Process({ className = "" }) {
           {steps.map(([title, text], i) => {
             const Icon = icons[i];
             return (
-              <li key={title} className="card relative text-center">
-                <span className="relative mx-auto grid h-20 w-20 -mt-[4.5rem] place-items-center rounded-full bg-gold text-navy ring-8 ring-white">
+              <li key={title} className="group card lift relative text-center">
+                <span className="relative mx-auto grid h-20 w-20 -mt-[4.5rem] place-items-center rounded-full bg-gold text-navy ring-8 ring-white transition duration-500 group-hover:scale-110 group-hover:bg-honey">
                   <Icon size={28} aria-hidden="true" />
                 </span>
                 <p className="badge mt-5 text-golddark">Step {i + 1}</p>

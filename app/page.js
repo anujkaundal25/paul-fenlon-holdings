@@ -77,7 +77,7 @@ export default function Home() {
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHead eyebrow="What we do" title="Our Event Planning Services" text="From boardrooms to ballrooms, we plan events of every size with the same care and precision." />
-            <Button href="/services" variant="navy">View All Services</Button>
+            <Button href="/services#services" variant="navy">View All Services</Button>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => <ServiceCard key={s.id} service={s} index={i} />)}
@@ -92,8 +92,8 @@ export default function Home() {
             <SectionHead light eyebrow="Why choose us" title="Thoughtful Planning. Exceptional Experiences." text="Planning an event takes time, contacts and a hundred decisions. We bring all three, so you do not have to." />
             <ul className="mt-12 grid gap-8 sm:grid-cols-2">
               {benefits.map(([Icon, title, text]) => (
-                <li key={title} className="flex gap-4">
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold"><Icon size={24} aria-hidden="true" /></span>
+                <li key={title} className="group -m-3 flex gap-4 rounded-2xl p-3 transition duration-500 hover:bg-white/5">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold transition duration-500 group-hover:bg-honey group-hover:text-navy group-hover:scale-110"><Icon size={24} aria-hidden="true" /></span>
                   <div>
                     <h3 className="text-xl">{title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-white/70">{text}</p>
@@ -105,7 +105,7 @@ export default function Home() {
           <div className="relative">
             <img src={img(photos.outdoor, 1000)} alt="Long dining table styled for an outdoor celebration" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover" />
             <div className="absolute -bottom-6 left-6 right-6 rounded-2xl bg-honey p-6 text-navy shadow-xl sm:left-auto sm:max-w-xs">
-              <p className="badge !text-4xl">You celebrate.</p>
+              <p className="badge !text-lg">You celebrate.</p>
               <p className="mt-1 text-sm font-semibold">We take care of everything else.</p>
             </div>
           </div>

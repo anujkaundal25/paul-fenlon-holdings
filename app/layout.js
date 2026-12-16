@@ -1,8 +1,8 @@
-import{Great_Vibes,Marcellus,Manrope}from"next/font/google";import"./globals.css";
+import{Cinzel,Cinzel_Decorative,Montserrat}from"next/font/google";import"./globals.css";
 import Header from"@/components/Header";import Footer from"@/components/Footer";import{biz,img,photos}from"@/lib/data";
-const serif=Marcellus({subsets:["latin"],weight:"400",variable:"--serif"});
-const script=Great_Vibes({subsets:["latin"],weight:"400",variable:"--script"});
-const sans=Manrope({subsets:["latin"],variable:"--sans"});
+const serif=Cinzel({subsets:["latin"],weight:["400","500","600","700"],variable:"--serif"});
+const script=Cinzel_Decorative({subsets:["latin"],weight:["400","700"],variable:"--script"});
+const sans=Montserrat({subsets:["latin"],variable:"--sans"});
 const description="Event planner in Atlanta, GA for corporate events, weddings, private parties and professional event management.";
 export const metadata={metadataBase:new URL(biz.url),title:{default:"Event Planner in Atlanta GA | Paul Fenlon Holdings",template:"%s | Paul Fenlon Holdings"},description,
 keywords:["Event Planner in Atlanta GA","Event Planning Services Atlanta","Corporate Event Planning","Wedding and Private Event Planning","Professional Event Management Atlanta"],

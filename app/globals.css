@@ -1,15 +1,20 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 @layer base{html{scroll-behavior:smooth}body{@apply bg-white font-sans text-navy antialiased}
-h1,h2,h3,h4,h5,h6{@apply font-serif font-normal}:focus-visible{@apply outline outline-2 outline-offset-2 outline-gold}}
+h1,h2,h3,h4,h5,h6{@apply font-serif font-semibold}:focus-visible{@apply outline outline-2 outline-offset-2 outline-gold}}
 @layer components{
 .wrap{@apply mx-auto max-w-7xl px-6}
 .sec{@apply py-20 md:py-28}
-.h2{@apply text-4xl leading-[1.15] md:text-5xl}
+.h2{@apply text-3xl leading-[1.2] md:text-[44px]}
 .lead{@apply mt-5 max-w-xl text-[17px] leading-relaxed text-slate2}
 .btn{@apply inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-honey hover:text-navy disabled:opacity-60}
 .btn-gold{@apply bg-honey text-navy hover:bg-navy hover:text-white}
-.badge{@apply font-script text-[26px] leading-none md:text-[30px]}
+.lift{@apply transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-navy/15}
+.badge{@apply font-script text-[13px] font-bold leading-tight tracking-[0.12em] md:text-sm}
 .card{@apply rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100}
 .field{@apply mt-1.5 w-full rounded-xl border border-slate-200 bg-mist px-4 py-3 font-normal transition focus:border-gold focus:bg-white focus:outline-none}}
 .rise{animation:rise 1s ease both}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}}
+.lb-fade-in{animation:lbFade .3s ease both}.lb-fade-out{animation:lbFade .25s ease reverse both}
+.lb-zoom-in{animation:lbZoom .45s cubic-bezier(.2,.8,.2,1) both}.lb-zoom-out{animation:lbZoomOut .25s ease both}
+@keyframes lbFade{from{opacity:0}}@keyframes lbZoom{from{opacity:0;transform:scale(.85) translateY(20px)}}
+@keyframes lbZoomOut{to{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise,.lb-fade-in,.lb-fade-out,.lb-zoom-in,.lb-zoom-out{animation:none}*{transition-duration:0s!important}}

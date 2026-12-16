@@ -39,9 +39,9 @@ export default function Contact() {
               {details.map(([Icon, label, value, href]) => {
                 const body = (
                   <>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-honey text-navy"><Icon size={20} aria-hidden="true" /></span>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-honey text-navy transition duration-500 group-hover:scale-110 group-hover:bg-navy group-hover:text-honey"><Icon size={20} aria-hidden="true" /></span>
                     <span className="min-w-0">
-                      <span className="badge block !text-2xl text-golddark">{label}</span>
+                      <span className="badge block text-golddark">{label}</span>
                       <span className="block break-words font-semibold">{value}</span>
                     </span>
                   </>
@@ -49,9 +49,9 @@ export default function Contact() {
                 return (
                   <li key={label}>
                     {href ? (
-                      <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="card flex items-center gap-4 !p-5 transition hover:ring-gold">{body}</a>
+                      <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="group card lift flex items-center gap-4 !p-5 hover:ring-gold">{body}</a>
                     ) : (
-                      <div className="card flex items-center gap-4 !p-5">{body}</div>
+                      <div className="group card lift flex items-center gap-4 !p-5">{body}</div>
                     )}
                   </li>
                 );

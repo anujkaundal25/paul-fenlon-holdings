@@ -10,7 +10,7 @@ export default function Hero({ eyebrow, title, accent, text, photo, children, ta
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy/70" />
       <div className="wrap rise relative w-full pb-16 pt-36 md:pb-24 md:pt-44">
         {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-        <h1 className={`mt-5 max-w-4xl leading-[1.1] ${tall ? "text-5xl md:text-7xl" : "text-4xl md:text-6xl"}`}>
+        <h1 className={`mt-5 max-w-4xl leading-[1.1] ${tall ? "text-4xl md:text-6xl" : "text-4xl md:text-[52px]"}`}>
           {title}
           {accent && <span className="block text-gold">{accent}</span>}
         </h1>

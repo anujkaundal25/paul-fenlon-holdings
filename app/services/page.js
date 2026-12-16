@@ -36,12 +36,14 @@ export default function Services() {
         </ul>
       </nav>
 
-      <div className="sec wrap space-y-24 md:space-y-32">
+      <div id="services" className="sec wrap space-y-24 md:space-y-32">
         <SectionHead center eyebrow="What we offer" title="Six Ways We Can Help" text="Every service can be scaled to your guest list, venue and budget." />
         {services.map((s, i) => (
           <section key={s.id} id={s.id} className="grid scroll-mt-32 items-center gap-10 md:grid-cols-2 lg:gap-16">
             <div className={`relative ${i % 2 ? "md:order-2" : ""}`}>
-              <img src={img(photos[s.photo], 1000)} alt={`${s.title} in Atlanta`} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl" />
+              <div className="group overflow-hidden rounded-3xl shadow-xl">
+                <img src={img(photos[s.photo], 1000)} alt={`${s.title} in Atlanta`} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
               <span className={`absolute -bottom-6 grid h-20 w-20 place-items-center rounded-full bg-honey font-serif text-2xl text-navy ring-8 ring-white ${i % 2 ? "left-6" : "right-6"}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>

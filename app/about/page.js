@@ -52,7 +52,7 @@ export default function About() {
           <p className="mt-4 max-w-xl leading-relaxed text-slate2">
             We plan corporate events, weddings, private celebrations and milestone parties across the Atlanta area. Every project begins with listening to your goals, your guests and the feeling you want people to leave with, and ends with an event that truly reflects you.
           </p>
-          <div className="mt-8 flex items-center gap-4 rounded-2xl bg-mist p-5">
+          <div className="lift mt-8 flex items-center gap-4 rounded-2xl bg-mist p-5">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-honey font-serif text-xl text-navy">PB</span>
             <div>
               <p className="font-semibold">{biz.person}</p>
@@ -71,8 +71,8 @@ export default function About() {
             [Target, "Our Mission", "To create extraordinary experiences through personalized planning, thoughtful details and exceptional execution."],
             [Eye, "Our Vision", "To make every celebration meaningful, memorable and beautifully organized, for every client we work with."],
           ].map(([Icon, t, x]) => (
-            <div key={t} className="card md:p-12">
-              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold/15 text-gold"><Icon size={28} aria-hidden="true" /></span>
+            <div key={t} className="group card lift md:p-12">
+              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold/15 text-gold transition duration-500 group-hover:bg-honey group-hover:text-navy group-hover:scale-110"><Icon size={28} aria-hidden="true" /></span>
               <h3 className="mt-6 text-3xl md:text-4xl">{t}</h3>
               <p className="mt-4 text-lg leading-relaxed text-slate2">{x}</p>
             </div>
@@ -85,8 +85,8 @@ export default function About() {
         <SectionHead center eyebrow="What guides us" title="Our Values" text="Five principles behind every plan we make and every event we run." />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {values.map(([Icon, t, x]) => (
-            <li key={t} className="card text-center transition hover:-translate-y-1 hover:shadow-lg">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-navy text-gold"><Icon size={24} aria-hidden="true" /></span>
+            <li key={t} className="group card lift text-center">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-navy text-gold transition duration-500 group-hover:rotate-[360deg] group-hover:bg-honey group-hover:text-navy"><Icon size={24} aria-hidden="true" /></span>
               <h3 className="mt-5 text-xl">{t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate2">{x}</p>
             </li>
@@ -100,7 +100,9 @@ export default function About() {
           <SectionHead center eyebrow="Why work with us" title="An Experience as Good as the Event" />
           {why.map(([p, t, x, points], i) => (
             <div key={p} className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-              <img src={img(photos[p], 900)} alt={t} loading="lazy" className={`aspect-[4/3] w-full rounded-3xl object-cover shadow-lg ${i % 2 ? "md:order-2" : ""}`} />
+              <div className={`group overflow-hidden rounded-3xl shadow-lg ${i % 2 ? "md:order-2" : ""}`}>
+                <img src={img(photos[p], 900)} alt={t} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
               <div>
                 <p className="badge text-golddark">Reason 0{i + 1}</p>
                 <h3 className="mt-2 text-3xl md:text-4xl">{t}</h3>
