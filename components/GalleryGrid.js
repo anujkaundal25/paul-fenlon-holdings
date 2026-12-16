@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X, Expand, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { img, photos } from "@/lib/data";
 
 const W = "Weddings", C = "Corporate Events", P = "Private Celebrations", D = "Décor & Styling";
@@ -38,7 +38,6 @@ export default function GalleryGrid({ limit, filters }) {
   const [bad, setBad] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const touch = useRef(null);
-  const strip = useRef(null);
   const trigger = useRef(null);
 
   const list = items.filter(([p, c]) => !bad.includes(p) && (cat === "All Events" || c === cat)).slice(0, limit);
@@ -63,10 +62,9 @@ export default function GalleryGrid({ limit, filters }) {
     return () => { removeEventListener("keydown", k); document.body.style.overflow = overflow; };
   }, [open, close, go]);
 
-  // Reset the loading state for each photo and keep its thumbnail in view.
+  // Reset the loading state for each photo.
   useEffect(() => {
     setLoaded(false);
-    strip.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }, [open]);
 
   const current = open !== null ? list[open] : null;
@@ -91,9 +89,6 @@ export default function GalleryGrid({ limit, filters }) {
               className={`w-full object-cover transition duration-700 group-hover:scale-110 group-hover:rotate-1 ${i % 3 ? "aspect-[4/3]" : "aspect-[3/4]"}`} />
             <span className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-80 transition duration-500 group-hover:opacity-100" />
             <span className="absolute inset-0 m-3 rounded-2xl border border-white/0 transition duration-500 group-hover:border-white/40" />
-            <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 scale-50 place-items-center rounded-full bg-honey text-navy opacity-0 shadow-lg transition duration-500 group-hover:scale-100 group-hover:opacity-100">
-              <Expand size={20} aria-hidden="true" />
-            </span>
             <span className="absolute inset-x-0 bottom-0 translate-y-2 p-5 text-left text-white transition duration-500 group-hover:translate-y-0">
               <span className="badge block text-gold">{c}</span>
               <span className="mt-1 block font-semibold">{alt}</span>
@@ -136,18 +131,6 @@ export default function GalleryGrid({ limit, filters }) {
             )}
           </div>
 
-          {n > 1 && (
-            <div ref={strip} className="overflow-x-auto p-4 md:p-6" onClick={(e) => e.stopPropagation()}>
-              <div className="mx-auto flex w-max gap-2">
-              {list.map(([p, , alt], i) => (
-                <button key={p} onClick={() => setOpen(i)} aria-label={`Show ${alt}`} aria-current={i === open}
-                  className={`h-14 w-20 shrink-0 overflow-hidden rounded-xl transition ${i === open ? "ring-2 ring-honey" : "opacity-50 hover:opacity-100"}`}>
-                  <img src={img(photos[p], 200)} alt="" loading="lazy" className="h-full w-full object-cover" />
-                </button>
-              ))}
-              </div>
-            </div>
-          )}
         </div>
       )}
     </>
