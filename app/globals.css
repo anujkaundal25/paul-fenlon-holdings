@@ -1,0 +1,15 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{html{scroll-behavior:smooth}body{@apply bg-white font-sans text-navy antialiased}
+h1,h2,h3,h4,h5,h6{@apply font-serif font-normal}:focus-visible{@apply outline outline-2 outline-offset-2 outline-gold}}
+@layer components{
+.wrap{@apply mx-auto max-w-7xl px-6}
+.sec{@apply py-20 md:py-28}
+.h2{@apply text-4xl leading-[1.15] md:text-5xl}
+.lead{@apply mt-5 max-w-xl text-[17px] leading-relaxed text-slate2}
+.btn{@apply inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-honey hover:text-navy disabled:opacity-60}
+.btn-gold{@apply bg-honey text-navy hover:bg-navy hover:text-white}
+.badge{@apply font-script text-[26px] leading-none md:text-[30px]}
+.card{@apply rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-100}
+.field{@apply mt-1.5 w-full rounded-xl border border-slate-200 bg-mist px-4 py-3 font-normal transition focus:border-gold focus:bg-white focus:outline-none}}
+.rise{animation:rise 1s ease both}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}}
