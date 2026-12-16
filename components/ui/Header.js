@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Mail, ArrowRight } from "lucide-react";
 import { biz, nav } from "@/lib/data";
-import Logo from "@/components/Logo";
+import Logo from "@/components/ui/Logo";
 
 function CTA({ onClick, className = "" }) {
   return (

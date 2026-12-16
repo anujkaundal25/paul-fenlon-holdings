@@ -1,9 +1,9 @@
 import { Check, Target, Eye, Lightbulb, Award, ShieldCheck, Gem, Smile } from "lucide-react";
 
-import Button from "@/components/Button";
-import CTASection from "@/components/CTASection";
-import Hero from "@/components/Hero";
-import SectionHead from "@/components/SectionHead";
+import Button from "@/components/ui/Button";
+import CTASection from "@/components/home/CTASection";
+import Hero from "@/components/home/Hero";
+import SectionHead from "@/components/ui/SectionHead";
 import { biz, img, photos } from "@/lib/data";
 
 export const metadata = {

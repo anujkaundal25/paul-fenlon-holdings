@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instagram, Facebook, Linkedin, Phone, Mail, MapPin, User } from "lucide-react";
 import { biz, nav, services, social } from "@/lib/data";
-import Logo from "@/components/Logo";
+import Logo from "@/components/ui/Logo";
 
 const icons = { Instagram, Facebook, LinkedIn: Linkedin };
 

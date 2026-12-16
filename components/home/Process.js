@@ -1,5 +1,5 @@
 import { MessageCircle, Palette, ClipboardList, PartyPopper } from "lucide-react";
-import SectionHead from "@/components/SectionHead";
+import SectionHead from "@/components/ui/SectionHead";
 import { steps } from "@/lib/data";
 
 const icons = [MessageCircle, Palette, ClipboardList, PartyPopper];

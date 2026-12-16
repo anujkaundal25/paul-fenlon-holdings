@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
 
-import Button from "@/components/Button";
-import CTASection from "@/components/CTASection";
-import Hero from "@/components/Hero";
-import Process from "@/components/Process";
-import SectionHead, { Eyebrow } from "@/components/SectionHead";
+import Button from "@/components/ui/Button";
+import CTASection from "@/components/home/CTASection";
+import Hero from "@/components/home/Hero";
+import Process from "@/components/home/Process";
+import SectionHead, { Eyebrow } from "@/components/ui/SectionHead";
 import { img, photos, services } from "@/lib/data";
 
 export const metadata = {

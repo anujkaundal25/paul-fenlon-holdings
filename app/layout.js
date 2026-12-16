@@ -1,5 +1,5 @@
 import{Cinzel,Cinzel_Decorative,Montserrat}from"next/font/google";import"./globals.css";
-import Header from"@/components/Header";import Footer from"@/components/Footer";import{biz,img,photos}from"@/lib/data";
+import Header from"@/components/ui/Header";import Footer from"@/components/ui/Footer";import{biz,img,photos}from"@/lib/data";
 const serif=Cinzel({subsets:["latin"],weight:["400","500","600","700"],variable:"--serif"});
 const script=Cinzel_Decorative({subsets:["latin"],weight:["400","700"],variable:"--script"});
 const sans=Montserrat({subsets:["latin"],variable:"--sans"});

@@ -1,9 +1,9 @@
 import { Phone, Mail, MapPin, User } from "lucide-react";
 
-import ContactForm from "@/components/ContactForm";
-import Faq from "@/components/Faq";
-import Hero from "@/components/Hero";
-import SectionHead, { Eyebrow } from "@/components/SectionHead";
+import ContactForm from "@/components/ui/ContactForm";
+import Faq from "@/components/ui/Faq";
+import Hero from "@/components/home/Hero";
+import SectionHead, { Eyebrow } from "@/components/ui/SectionHead";
 import { biz, img, photos } from "@/lib/data";
 
 export const metadata = {

@@ -1,6 +1,6 @@
 import { Phone } from "lucide-react";
-import Button from "@/components/Button";
-import { Eyebrow } from "@/components/SectionHead";
+import Button from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/SectionHead";
 import { biz, img, photos } from "@/lib/data";
 
 export default function CTASection({ title, text, label = "Plan Your Event", href = "/contact", photo = "ballroom" }) {

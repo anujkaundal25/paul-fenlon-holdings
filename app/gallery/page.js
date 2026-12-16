@@ -1,7 +1,7 @@
-import CTASection from "@/components/CTASection";
-import GalleryGrid from "@/components/GalleryGrid";
-import Hero from "@/components/Hero";
-import SectionHead from "@/components/SectionHead";
+import CTASection from "@/components/home/CTASection";
+import GalleryGrid from "@/components/home/GalleryGrid";
+import Hero from "@/components/home/Hero";
+import SectionHead from "@/components/ui/SectionHead";
 import { img, photos } from "@/lib/data";
 
 export const metadata = {

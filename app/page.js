@@ -1,12 +1,12 @@
 import { Check, Phone, HeartHandshake, Sparkles, Gem, Users, CalendarCheck } from "lucide-react";
 
-import Button from "@/components/Button";
-import CTASection from "@/components/CTASection";
-import GalleryGrid from "@/components/GalleryGrid";
-import Hero from "@/components/Hero";
-import Process from "@/components/Process";
-import SectionHead from "@/components/SectionHead";
-import ServiceCard from "@/components/ServiceCard";
+import Button from "@/components/ui/Button";
+import CTASection from "@/components/home/CTASection";
+import GalleryGrid from "@/components/home/GalleryGrid";
+import Hero from "@/components/home/Hero";
+import Process from "@/components/home/Process";
+import SectionHead from "@/components/ui/SectionHead";
+import ServiceCard from "@/components/home/ServiceCard";
 import { biz, img, photos, services } from "@/lib/data";
 
 const benefits = [

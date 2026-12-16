@@ -1,6 +1,6 @@
 import { img, photos } from "@/lib/data";
-import { Eyebrow } from "@/components/SectionHead";
-import SnowfallOverlay from "@/components/SnowfallOverlay";
+import { Eyebrow } from "@/components/ui/SectionHead";
+import SnowfallOverlay from "@/components/ui/SnowfallOverlay";
 
 export default function Hero({ eyebrow, title, accent, text, photo, children, tall }) {
   return (
